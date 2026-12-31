@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-devices',
@@ -41,13 +42,12 @@ export class DevicesComponent implements OnInit {
       return;
     }
 
-    this.http.get<any[]>('http://localhost:8000/devices', {
+    this.http.get<any[]>(`${environment.apiUrl}/devices`, {
       params: { user_email: this.newDevice.user_email }
     }).subscribe({
       next: (data) => {
         this.devices = data;
         this.filteredDevices = data;
-        console.log('Loaded devices for:', this.newDevice.user_email);
       },
       error: (err) => {
         console.error('Error loading devices:', err);
@@ -77,7 +77,7 @@ export class DevicesComponent implements OnInit {
       }
     }
 
-    this.http.post('http://localhost:8000/devices', this.newDevice).subscribe({
+    this.http.post(`${environment.apiUrl}/devices`, this.newDevice).subscribe({
       next: () => {
         alert('✅ Device added successfully!');
         this.loadDevices();

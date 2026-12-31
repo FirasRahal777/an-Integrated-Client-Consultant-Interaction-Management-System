@@ -1,12 +1,13 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../../../environments/environment';
 
 @Component({
   selector: 'app-add-ticket',
   standalone: true,
-  imports: [CommonModule, FormsModule, HttpClientModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './add-t.component.html',
   styleUrls: ['./add-t.component.css']
 })
@@ -41,11 +42,9 @@ submitForm() {
     this.ticket.device_id = this.ticket.device_id.toUpperCase();
   }
 
-  console.log("Sending ticket data:", this.ticket);
 
-  this.http.post('http://localhost:8000/tickets', this.ticket, { observe: 'response' }).subscribe({
+  this.http.post(`${environment.apiUrl}/tickets`, this.ticket, { observe: 'response' }).subscribe({
     next: (response) => {
-      console.log('Full HTTP response:', response);
       alert('Ticket submitted successfully!');
       // Optionally reset form here
       this.ticket = {

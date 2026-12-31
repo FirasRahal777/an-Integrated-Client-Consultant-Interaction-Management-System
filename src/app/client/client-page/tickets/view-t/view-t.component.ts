@@ -1,10 +1,8 @@
-
-
-
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
+import { environment } from '../../../../../environments/environment';
 
 interface Ticket {
   _id: string;
@@ -22,7 +20,7 @@ interface Ticket {
 @Component({
   selector: 'app-view-t',
   standalone: true,
-  imports: [CommonModule, HttpClientModule, FormsModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './view-t.component.html',
   styleUrls: ['./view-t.component.css']
 })
@@ -38,7 +36,7 @@ export class ViewTComponent implements OnInit {
       return;
     }
 
-    this.http.get<{ is_consultant: boolean }>(`http://localhost:8000/is_consultant?email=${encodeURIComponent(user_email)}`)
+    this.http.get<{ is_consultant: boolean }>(`${environment.apiUrl}/is_consultant?email=${encodeURIComponent(user_email)}`)
       .subscribe({
         next: (res) => {
           this.isConsultant = res.is_consultant;
@@ -52,10 +50,9 @@ export class ViewTComponent implements OnInit {
   }
 
   loadTickets(user_email: string) {
-    this.http.get<Ticket[]>(`http://localhost:8000/tickets?user_email=${encodeURIComponent(user_email)}`)
+    this.http.get<Ticket[]>(`${environment.apiUrl}/tickets?user_email=${encodeURIComponent(user_email)}`)
       .subscribe({
         next: (data) => {
-          console.log('Raw tickets from backend:', data);
 
           // Map all tickets, convert created_at string to Date object if present
           this.tickets = data.map(ticket => ({
@@ -90,8 +87,8 @@ updateStatus(ticket: Ticket) {
 
   // Use Mongo _id if available, otherwise id_ticket
   const updateUrl = ticket._id 
-    ? `http://localhost:8000/tickets/${ticket._id}` 
-    : `http://localhost:8000/tickets/by_id_ticket/${ticket.id_ticket}`;
+    ? `${environment.apiUrl}/tickets/${ticket._id}` 
+    : `${environment.apiUrl}/tickets/by_id_ticket/${ticket.id_ticket}`;
 
   this.http.put(updateUrl, { status: ticket.status })
     .subscribe({
@@ -112,7 +109,7 @@ deleteAllTickets() {
 
   if (!confirm('Are you sure you want to delete all your tickets?')) return;
 
-  this.http.delete(`http://localhost:8000/tickets?user_email=${encodeURIComponent(user_email)}`)
+  this.http.delete(`${environment.apiUrl}/tickets?user_email=${encodeURIComponent(user_email)}`)
     .subscribe({
       next: (res: any) => {
         alert(res.message);

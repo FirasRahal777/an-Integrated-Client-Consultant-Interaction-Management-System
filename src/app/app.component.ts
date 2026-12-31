@@ -1,24 +1,3 @@
-// import { Component } from '@angular/core';
-// import { RouterModule, RouterOutlet } from '@angular/router';
-// import { CommonModule } from '@angular/common';
-
-// @Component({
-//   selector: 'app-root',
-//   standalone: true,
-//   imports: [CommonModule, RouterModule, RouterOutlet],
-//   templateUrl: './app.component.html',
-//   styleUrls: ['./app.component.css']
-// })
-// export class AppComponent {
-//   title = 'company2';
-  
-//   // This is used to show/hide the welcome screen
-//   activeRoute: boolean = false;
-  
-// }
-
-
-
 import { Component, inject } from '@angular/core';
 import { Router, NavigationEnd, RouterModule, RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';

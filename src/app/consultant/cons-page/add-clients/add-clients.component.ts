@@ -1,12 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'add-client-page',
   standalone: true,
-  imports: [CommonModule, FormsModule, HttpClientModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './add-clients.component.html',
   styleUrls: ['./add-clients.component.css']
 })
@@ -39,7 +40,7 @@ export class AddClientsComponent implements OnInit {
   }
 
   loadClients(): void {
-    this.http.get<any[]>('http://localhost:8000/users').subscribe({
+    this.http.get<any[]>(`${environment.apiUrl}/users`).subscribe({
       next: (data) => {
         this.clients = data;
         this.filteredClients = [...data];
@@ -71,7 +72,7 @@ prepareClientPayload(client: any) {
   addClient(): void {
     const payload = this.prepareClientPayload(this.newClient);
 
-    this.http.post('http://localhost:8000/users', payload).subscribe({
+    this.http.post(`${environment.apiUrl}/users`, payload).subscribe({
       next: () => {
         alert('Client added successfully');
         this.newClient = {
@@ -119,7 +120,7 @@ removeClient(): void {
   if (!this.selectedClient) return;
 
   const clientId = this.selectedClient._id; // backend sends string _id
-  this.http.delete(`http://localhost:8000/users/${clientId}`).subscribe({
+  this.http.delete(`${environment.apiUrl}/users/${clientId}`).subscribe({
     next: () => {
       alert('Client removed successfully');
       this.selectedClient = null;
@@ -149,7 +150,7 @@ saveEdit(): void {
   // prepare payload like in addClient
   const payload = this.prepareClientPayload(this.editingClient);
 
-  this.http.put(`http://localhost:8000/users/${clientId}`, payload).subscribe({
+  this.http.put(`${environment.apiUrl}/users/${clientId}`, payload).subscribe({
     next: () => {
       alert('Client updated successfully');
       this.editingClient = null;
